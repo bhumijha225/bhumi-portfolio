@@ -1,0 +1,641 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pearl-pink: #F8D8E8;
+  --color-cotton-candy: #F6C3DC;
+  --color-blush-rose: #E9AFC7;
+  --color-lavender-mist: #DCCEF9;
+  --color-cream-pearl: #FFF9FC;
+  
+  --color-holo-silver: #D9D6E8;
+  --color-dusty-mauve: #B88DB2;
+  --color-champagne-glow: #F6E8D2;
+  --color-soft-lilac: #C9B7FF;
+  
+  --color-chocolate-plum: #4A3245;
+  --color-deep-mauve: #5B4157;
+  
+  /* Saturated Y2K Glamour Palette */
+  --color-y2k-pink-light: #FFD3E8;
+  --color-y2k-pink-medium: #FF9ECC;
+  --color-y2k-pink-vibrant: #F762A7;
+  --color-y2k-lavender: #D2C4F9;
+  --color-y2k-purple: #8F6BB8;
+  --color-y2k-deep: #421D38;
+  --color-y2k-cream: #FFF2F9;
+  --color-y2k-gold: #FED85D;
+  
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-cursive: var(--font-cursive);
+  
+  --animate-twinkle: twinkle 2.5s ease-in-out infinite;
+  --animate-float: float 4.5s ease-in-out infinite;
+  --animate-glow: glow 2.5s ease-in-out infinite alternate;
+  --animate-swing: swing 3.5s ease-in-out infinite;
+  --animate-butterfly: butterflyFloat 6s ease-in-out infinite;
+}
+
+/* =============================================
+   KEYFRAMES
+   ============================================= */
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
+  33%       { opacity: 1;    transform: scale(1.2) rotate(15deg); }
+  66%       { opacity: 0.7;  transform: scale(1.05) rotate(-8deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes glow {
+  0%   { box-shadow: 0 0 6px rgba(220, 206, 249, 0.4), 0 0 12px rgba(246, 195, 220, 0.2); }
+  100% { box-shadow: 0 0 18px rgba(220, 206, 249, 0.7), 0 0 30px rgba(246, 195, 220, 0.45), 0 0 50px rgba(201, 183, 255, 0.2); }
+}
+
+@keyframes magShimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes holoShift {
+  0%   { background-position: 0% 50%;   filter: hue-rotate(0deg); }
+  25%  { background-position: 50% 0%;   filter: hue-rotate(15deg); }
+  50%  { background-position: 100% 50%; filter: hue-rotate(0deg); }
+  75%  { background-position: 50% 100%; filter: hue-rotate(-10deg); }
+  100% { background-position: 0% 50%;   filter: hue-rotate(0deg); }
+}
+
+@keyframes shineSweep {
+  0%   { transform: translateX(-200%) skewX(-25deg); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateX(350%) skewX(-25deg); opacity: 0; }
+}
+
+@keyframes sparkleRing {
+  0%   { opacity: 0;   transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+  40%  { opacity: 1;   transform: translate(-50%, -50%) scale(1.2) rotate(180deg); }
+  100% { opacity: 0;   transform: translate(-50%, -50%) scale(0.8) rotate(360deg); }
+}
+
+@keyframes clickSparklePop {
+  0%   { transform: translate(-50%, -50%) scale(0) rotate(0deg);    opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.8) rotate(120deg); opacity: 0; }
+}
+
+@keyframes scanlineScroll {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(4px); }
+}
+
+@keyframes swing {
+  0%, 100% { transform: rotate(-6deg); transform-origin: top center; }
+  50% { transform: rotate(6deg); transform-origin: top center; }
+}
+
+@keyframes visualizerBar {
+  0%   { height: 3px; }
+  100% { height: 28px; }
+}
+
+@keyframes subtleVisualizerBar {
+  0% { transform: scaleY(0.25); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes skillFill {
+  0%   { width: 0%; }
+  100% { width: var(--skill-pct); }
+}
+
+@keyframes butterflyFloat {
+  0%, 100% { transform: translateY(0px) rotate(-4deg); }
+  50% { transform: translateY(-15px) rotate(4deg); }
+}
+
+/* =============================================
+   ROOT & BODY
+   ============================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --background: #FFD3E8;
+  --foreground: #421D38;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  image-rendering: crisp-edges;
+}
+
+/* Y2K text selection */
+::selection {
+  background: rgba(247, 98, 167, 0.35);
+  color: #421D38;
+}
+::-moz-selection {
+  background: rgba(247, 98, 167, 0.35);
+  color: #421D38;
+}
+
+/* Form elements — Y2K reset */
+input, textarea, select {
+  font-family: var(--font-sans), monospace, system-ui, sans-serif;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+}
+
+/* =============================================
+   SIDEBAR — thin Y2K scrollbar
+   ============================================= */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #FF9ECC transparent;
+}
+.sidebar-scroll::-webkit-scrollbar { width: 4px; }
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FF9ECC 0%, #D2C4F9 100%);
+  border-radius: 99px;
+}
+
+/* =============================================
+   SCROLLBAR — Y2K bubblegum holographic
+   ============================================= */
+::-webkit-scrollbar { width: 10px; }
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #FFD3E8 0%, #D2C4F9 100%);
+  border-left: 2px solid #421D38;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FF9ECC 0%, #D2C4F9 50%, #FED85D 100%);
+  border: 2px solid #421D38;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.7);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #F762A7 0%, #8F6BB8 100%);
+}
+
+/* =============================================
+   ATMOSPHERE LAYERS
+   ============================================= */
+
+/* Glitter grain — noticeably sparkling */
+.glitter-grain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+}
+
+/* CRT scanlines — very subtle, feminine */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(74, 50, 69, 0) 0px,
+    rgba(74, 50, 69, 0) 2px,
+    rgba(220, 206, 249, 0.015) 2px,
+    rgba(220, 206, 249, 0.015) 4px
+  );
+}
+
+/* CRT vignette glow — pulls the eye inward */
+.crt-mesh {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(74, 50, 69, 0.06) 80%,
+    rgba(74, 50, 69, 0.12) 100%
+  );
+}
+
+/* =============================================
+   GLASSMORPHISM
+   ============================================= */
+
+.glass-panel {
+  background: rgba(255, 249, 252, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 2px solid rgba(74, 50, 69, 0.85);
+  box-shadow:
+    4px 4px 0px 0px #4A3245,
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* =============================================
+   RETRO WINDOW CARDS
+   ============================================= */
+
+.retro-window-border {
+  border: 2.5px solid #4A3245;
+  box-shadow:
+    6px 6px 0px 0px #4A3245,
+    inset 2px 2px 0px 0px rgba(255, 255, 255, 0.9),
+    inset -1px -1px 0px 0px rgba(74, 50, 69, 0.1);
+}
+
+/* Window title bar: Y2K bubblegum-to-lavender holographic sweep */
+.retro-header-gradient {
+  background: linear-gradient(
+    90deg,
+    #FF9ECC 0%,
+    #D2C4F9 35%,
+    #FED85D 55%,
+    #FF70A6 80%,
+    #FF9ECC 100%
+  );
+  background-size: 200% 100%;
+  animation: holoShift 7s ease-in-out infinite;
+}
+
+/* =============================================
+   BEVEL PANELS
+   ============================================= */
+
+.y2k-bevel-out {
+  border: 2.5px solid;
+  border-top-color:    rgba(255, 249, 252, 0.95);
+  border-left-color:   rgba(255, 249, 252, 0.95);
+  border-right-color:  #B88DB2;
+  border-bottom-color: #B88DB2;
+  box-shadow:
+    2px 2px 0px 0px #4A3245,
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background-color: #FFF9FC;
+}
+
+.y2k-bevel-in {
+  border: 2.5px solid;
+  border-top-color:    #4A3245;
+  border-left-color:   #4A3245;
+  border-right-color:  rgba(255, 249, 252, 0.9);
+  border-bottom-color: rgba(255, 249, 252, 0.9);
+  box-shadow: inset 2px 2px 6px rgba(74, 50, 69, 0.2);
+  background: linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(220,206,249,0.15) 100%);
+}
+
+/* =============================================
+   LUXURY MAGAZINE LOGO — "BHUMI"
+   Pearlescent + holographic highlights, NOT chrome
+   ============================================= */
+
+.magazine-logo-shimmer {
+  background: linear-gradient(
+    125deg,
+    #4A3245 0%,
+    #5B4157 15%,
+    #B88DB2 30%,
+    #DCCEF9 42%,
+    #FFF9FC 50%,
+    #F6C3DC 58%,
+    #C9B7FF 68%,
+    #B88DB2 80%,
+    #5B4157 90%,
+    #4A3245 100%
+  );
+  background-size: 300% 300%;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: magShimmer 7s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 20px rgba(220, 206, 249, 0.4))
+    drop-shadow(0 0 40px rgba(246, 195, 220, 0.25))
+    drop-shadow(0 4px 6px rgba(74, 50, 69, 0.18));
+}
+
+/* =============================================
+   Y2K LIP-GLOSS BUTTONS
+   Layered gloss: white top highlight + pink gradient + deep shadow
+   ============================================= */
+
+.y2k-button-glossy {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #4A3245;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Multi-stop gradient for lip-gloss depth */
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.95) 0%,
+    #F8D8E8            12%,
+    #F6C3DC            35%,
+    #E9AFC7            60%,
+    #D9A0BE            75%,
+    rgba(255,255,255,0.7) 100%
+  );
+  color: #4A3245;
+  font-weight: 800;
+  font-family: var(--font-sans), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border-radius: 9999px;
+  box-shadow:
+    /* Top inner white highlight — the gloss catch */
+    inset 0 3px 6px rgba(255, 255, 255, 0.98),
+    /* Bottom inner shadow for depth */
+    inset 0 -4px 8px rgba(74, 50, 69, 0.22),
+    /* Soft lavender glow */
+    0 0 12px rgba(201, 183, 255, 0.25),
+    /* Hard Y2K drop shadow */
+    3px 3px 0px 0px #4A3245;
+  transition: all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.28);
+}
+
+/* Shine sweep stripe */
+.y2k-button-glossy::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 10%;
+  right: 10%;
+  height: 35%;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.75) 0%,
+    rgba(255,255,255,0)    100%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Moving shine sweep on hover */
+.y2k-button-glossy::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.8) 50%,
+    rgba(220,206,249,0.3) 75%,
+    rgba(255,255,255,0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: none;
+}
+
+.y2k-button-glossy:hover::after {
+  left: 130%;
+  transition: left 0.9s ease-in-out;
+}
+
+.y2k-button-glossy:hover {
+  transform: translateY(-2.5px) scale(1.03);
+  box-shadow:
+    inset 0 3px 6px rgba(255, 255, 255, 0.98),
+    inset 0 -4px 8px rgba(74, 50, 69, 0.18),
+    0 0 20px rgba(201, 183, 255, 0.45),
+    0 0 40px rgba(246, 195, 220, 0.2),
+    5px 5px 0px 0px #4A3245;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.98) 0%,
+    #F8D8E8 10%,
+    #F6C3DC 30%,
+    #DCCEF9 55%,
+    #C9B7FF 75%,
+    rgba(255,255,255,0.75) 100%
+  );
+}
+
+.y2k-button-glossy:active {
+  transform: translateY(2px) scale(0.97);
+  box-shadow:
+    inset 0 2px 8px rgba(74, 50, 69, 0.35),
+    1px 1px 0px 0px #4A3245;
+}
+
+/* =============================================
+   HOLOGRAPHIC STICKER ACCENT
+   ============================================= */
+
+.holo-sticker {
+  background: linear-gradient(
+    135deg,
+    #F6C3DC 0%,
+    #DCCEF9 25%,
+    #C9B7FF 45%,
+    #FFF9FC 50%,
+    #C9B7FF 55%,
+    #DCCEF9 75%,
+    #F6E8D2 100%
+  );
+  background-size: 200% 200%;
+  animation: holoShift 6s ease-in-out infinite;
+  border: 2px solid #4A3245;
+  box-shadow: 3px 3px 0px #4A3245, 0 0 12px rgba(201, 183, 255, 0.4);
+}
+
+/* =============================================
+   Y2K SECTION DIVIDER
+   ============================================= */
+
+.y2k-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-family: serif;
+  font-size: 0.75rem;
+  color: #B88DB2;
+  letter-spacing: 0.25em;
+  user-select: none;
+  padding: 0.25rem 0;
+}
+
+.y2k-divider::before,
+.y2k-divider::after {
+  content: '';
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #DCCEF9, #B88DB2, #DCCEF9, transparent);
+}
+
+/* =============================================
+   CURSOR SPARKLES
+   ============================================= */
+
+.click-twinkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-family: serif;
+  font-size: 14px;
+  animation: clickSparklePop 0.65s ease-out forwards;
+}
+
+/* =============================================
+   Y2K OVERHAUL UTILITIES
+   ============================================= */
+
+/* pixel grid pattern */
+.y2k-grid-bg {
+  background-image: 
+    linear-gradient(rgba(247, 98, 167, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 98, 167, 0.05) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Y2K double border bevel-out card */
+.y2k-card-bevel {
+  border: 2.5px solid #421D38;
+  box-shadow: 
+    inset 2.5px 2.5px 0px 0px rgba(255, 255, 255, 0.95),
+    inset -2.5px -2.5px 0px 0px rgba(74, 50, 69, 0.18),
+    4px 4px 0px 0px #421D38;
+}
+
+/* Butterfly float animation and styling */
+.y2k-butterfly {
+  animation: butterflyFloat 5s ease-in-out infinite;
+  filter: drop-shadow(0 3px 5px rgba(66, 29, 56, 0.22));
+}
+
+/* Skills dangling chain */
+.charm-chain {
+  background-image: radial-gradient(circle, #FED85D 35%, #DDA83B 65%, transparent 75%);
+  background-size: 10px 10px;
+  background-repeat: repeat-x;
+  height: 6px;
+  width: 100%;
+}
+
+/* Saturated gloss button */
+.y2k-button-bubble {
+  border: 2.5px solid #421D38;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFB6D8 20%, #F762A7 70%, #E04E8F 100%);
+  box-shadow: 
+    inset 0 3px 5px rgba(255, 255, 255, 0.98),
+    inset 0 -3px 5px rgba(66, 29, 56, 0.35),
+    3px 3px 0px #421D38;
+  color: #FFF2F9;
+  text-shadow: 0 1.5px 2.5px #421D38;
+  font-weight: 900;
+  transition: all 0.15s ease-in-out;
+}
+
+.y2k-button-bubble:hover {
+  transform: translateY(-2px) scale(1.02);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFCBE3 20%, #FF70A6 70%, #F762A7 100%);
+  box-shadow: 
+    inset 0 3px 5px rgba(255, 255, 255, 0.98),
+    inset 0 -3px 5px rgba(66, 29, 56, 0.22),
+    4px 4px 0px #421D38;
+}
+
+.y2k-button-bubble:active {
+  transform: translateY(2px);
+  box-shadow: 
+    inset 0 2px 4px rgba(66, 29, 56, 0.5),
+    1px 1px 0px #421D38;
+}
+
+/* Golden Y2K text highlight */
+.y2k-gold-glow {
+  color: #FED85D;
+  text-shadow: 0 0 10px rgba(254, 216, 93, 0.8), 0 1px 2px rgba(66, 29, 56, 0.9);
+}
+
+/* Range input thumb styling */
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF9ECC, #F762A7);
+  border: 2px solid #421D38;
+  cursor: pointer;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.8), 1px 1px 0 rgba(66,29,56,0.2);
+}
+input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF9ECC, #F762A7);
+  border: 2px solid #421D38;
+  cursor: pointer;
+}
+
+/* Tooltip-style hover tag */
+.y2k-tooltip {
+  position: relative;
+}
+.y2k-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #421D38;
+  color: #FFF2F9;
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  border: 1.5px solid rgba(255,255,255,0.1);
+}
+.y2k-tooltip:hover::after {
+  opacity: 1;
+}
+
+/* Hide scrollbars utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
